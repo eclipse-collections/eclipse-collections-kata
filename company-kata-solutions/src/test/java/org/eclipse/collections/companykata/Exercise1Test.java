@@ -58,15 +58,16 @@ public class Exercise1Test extends CompanyDomainForKata
     }
 
     /**
-     * Which customers come from London? Get a collection of those which do.
+     * Get the names of the customers who come from London.
      */
     @Test
     @Tag("SOLUTION")
     public void getLondonCustomers()
     {
-        MutableList<Customer> customersFromLondon = this.company.getCustomers().select(customer -> "London".equals(customer.getCity()));
+        MutableList<String> customerNamesFromLondon = this.company.getCustomers().collectIf(
+                customer -> "London".equals(customer.getCity()), Customer::getName);
 
         var expectedNames = Lists.mutable.with("Fred", "Bill");
-        Assertions.assertEquals(expectedNames, customersFromLondon.collect(Customer::getName));
+        Assertions.assertEquals(expectedNames, customerNamesFromLondon);
     }
 }
